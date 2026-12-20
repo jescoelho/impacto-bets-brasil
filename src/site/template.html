@@ -1,0 +1,393 @@
+<style>
+.bp{--bp-acc:#2F6DB5;--bp-acc-soft:rgba(47,109,181,.13);--bp-acc-line:rgba(47,109,181,.45);max-width:1040px;margin:0 auto;font-family:var(--font-anthropic-sans);color:var(--color-fg);line-height:1.5}
+.bp *{box-sizing:border-box}
+.bp b{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.bp-top{border-top:4px solid var(--bp-acc);padding-top:var(--cds-pad-md);margin-bottom:var(--cds-gap-lg)}
+.bp-kicker{font-size:var(--cds-font-size-caption);letter-spacing:.07em;text-transform:uppercase;color:var(--color-fg-muted)}
+.bp h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(24px,4.4vw,36px);line-height:1.15;margin:6px 0 12px}
+.bp-lede{font-size:var(--cds-font-size-heading);max-width:66ch;margin:0}
+.bp h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(19px,3vw,24px);line-height:1.2;margin:var(--cds-gap-xl) 0 var(--cds-gap-sm);padding-bottom:6px;border-bottom:1px solid var(--color-border-line)}
+.bp h2 span{color:var(--bp-acc);margin-right:8px;font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.bp h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 2px}
+.bp p{margin:0 0 var(--cds-gap-sm)}
+.bp-muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.bp-grid{display:grid;gap:var(--cds-gap-md);grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.bp-grid2{display:grid;gap:var(--cds-gap-md);grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));align-items:start}
+.bp-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.bp-kpi{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--bp-acc-line)}
+.bp-kpi-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.04em}
+.bp-kpi-num{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,5vw,40px);line-height:1.05;font-variant-numeric:tabular-nums}
+.bp-kpi-num b{font-weight:400}
+.bp-kpi-num span{font-size:.55em;margin-left:2px;color:var(--color-fg-muted)}
+.bp-kpi-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);flex:1}
+.bp-pill{display:inline-block;align-self:flex-start;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);padding:2px 9px;border-radius:99px;border:1px solid var(--color-border-line);color:var(--color-fg-muted);white-space:nowrap}
+.bp-pill.is-out{background:var(--bp-acc-soft);border-color:var(--bp-acc-line);color:var(--color-fg)}
+.bp-chart{position:relative;min-height:230px;margin-top:var(--cds-gap-sm)}
+.bp-chart svg{display:block;max-width:100%}
+.bp-chart svg text{font-family:var(--font-anthropic-sans)}
+.bp-tip{position:absolute;pointer-events:none;display:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);color:var(--cds-text-secondary);padding:4px 8px;border-radius:var(--cds-radius);font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2}
+.bp-scroll{overflow-x:auto;margin-top:var(--cds-gap-sm)}
+.bp-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption)}
+.bp-table th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);text-align:right;vertical-align:bottom;padding:6px 8px;border-bottom:1px solid var(--color-border-line)}
+.bp-table td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--color-border-line);font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-body)}
+.bp-table th:first-child,.bp-table td:first-child{text-align:left}
+.bp-table tr.is-focus td{background:var(--bp-acc-soft)}
+.bp-credit{display:grid;grid-template-columns:1fr minmax(90px,38%);gap:var(--cds-gap-md);align-items:center;padding:var(--cds-pad-sm) 0;border-bottom:1px solid var(--color-border-line)}
+.bp-credit:last-of-type{border-bottom:0}
+.bp-credit .big{font-family:var(--font-anthropic-serif);font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.bp-spark{min-height:40px}
+.bp-call{border-left:3px solid var(--bp-acc);background:var(--bp-acc-soft);padding:var(--cds-pad-md) var(--cds-pad-lg);border-radius:0 var(--cds-radius) var(--cds-radius) 0;margin:var(--cds-gap-md) 0}
+.bp ul{margin:0 0 var(--cds-gap-sm);padding-left:1.1em}
+.bp li{margin-bottom:6px}
+.bp details{margin-top:var(--cds-gap-lg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg);background:var(--color-panel)}
+.bp summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.bp-foot{margin-top:var(--cds-gap-xl);padding-top:var(--cds-pad-md);border-top:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.bp-foot a{color:var(--bp-acc)}
+</style>
+
+<div class="bp" id="bp-root">
+
+<header class="bp-top">
+  <div class="bp-kicker">Análise com dados públicos do Banco Central e do IBGE · atualizada em 20/12/2026</div>
+  <h1 id="titulo">Proibição das bets: o que os dados mostram até novembro de 2026</h1>
+  <p class="bp-lede" id="resumo-geral">Em outubro, o Pix de pessoas físicas para o setor onde ficam as bets variou <b data-draw="num" data-fmt="s0" data-source="resumo" data-field="queda_out_pct" data-row="0">—</b>% contra setembro. Fora desse setor, os dados públicos não mostram, por enquanto, um salto de compras: o resto do Pix para empresas variou <b data-draw="num" data-fmt="s1" data-source="resumo" data-field="resto_surpresa_out_pct" data-row="0">—</b>% além do padrão de outubro, dentro da oscilação normal de ±<b data-draw="num" data-fmt="n1" data-source="resumo" data-field="resto_ruido_pct" data-row="0">—</b>%.</p>
+</header>
+
+<section aria-labelledby="titulo">
+<div class="bp-grid">
+  <div class="bp-card bp-kpi" id="kpi-bets" data-embeddable>
+    <div class="bp-kpi-label">Pix para apostas e recreação</div>
+    <div class="bp-kpi-num"><b data-draw="num" data-fmt="s0" data-source="resumo" data-field="queda_out_pct" data-row="0">—</b><span>%</span></div>
+    <div class="bp-kpi-sub">Outubro contra setembro: de R$ <b data-draw="num" data-fmt="n1" data-source="resumo" data-field="set_bi" data-row="0">—</b> bi para R$ <b data-draw="num" data-fmt="n1" data-source="resumo" data-field="out_bi" data-row="0">—</b> bi.</div>
+    <span class="bp-pill" data-draw="pill" data-source="resumo" data-field="z_r" data-row="0">—</span>
+  </div>
+  <div class="bp-card bp-kpi" id="kpi-resto" data-embeddable>
+    <div class="bp-kpi-label">Pix para o resto das empresas</div>
+    <div class="bp-kpi-num"><b data-draw="num" data-fmt="s1" data-source="resumo" data-field="resto_surpresa_out_pct" data-row="0">—</b><span>%</span></div>
+    <div class="bp-kpi-sub">Além do padrão de outubro. Oscilação normal: ±<b data-draw="num" data-fmt="n1" data-source="resumo" data-field="resto_ruido_pct" data-row="0">—</b>%.</div>
+    <span class="bp-pill" data-draw="pill" data-source="resumo" data-field="z_resto" data-row="0">—</span>
+  </div>
+  <div class="bp-card bp-kpi" id="kpi-pf" data-embeddable>
+    <div class="bp-kpi-label">Pix das pessoas físicas (nº de operações)</div>
+    <div class="bp-kpi-num"><b data-draw="num" data-fmt="s1" data-source="resumo" data-field="pf_surpresa_out_pct" data-row="0">—</b><span>%</span></div>
+    <div class="bp-kpi-sub">Além do padrão de outubro. Oscilação normal: ±<b data-draw="num" data-fmt="n1" data-source="resumo" data-field="pf_ruido_pct" data-row="0">—</b>%.</div>
+    <span class="bp-pill" data-draw="pill" data-source="resumo" data-field="z_pf" data-row="0">—</span>
+  </div>
+  <div class="bp-card bp-kpi" id="kpi-varejo" data-embeddable>
+    <div class="bp-kpi-label">Varejo no Brasil (IBGE, volume)</div>
+    <div class="bp-kpi-num"><b data-draw="num" data-fmt="s1" data-source="resumo" data-field="varejo_out_aa" data-row="0">—</b><span>%</span></div>
+    <div class="bp-kpi-sub">Outubro contra outubro de 2025. Em setembro: <b data-draw="num" data-fmt="s1" data-source="resumo" data-field="varejo_set_aa" data-row="0">—</b>%.</div>
+    <span class="bp-pill" data-draw="pill" data-source="resumo" data-field="z_varejo" data-row="0">—</span>
+  </div>
+</div>
+<p class="bp-muted" style="margin-top:8px">“Fora do normal” significa que a variação é mais de 2 vezes maior que a oscilação típica do mesmo indicador. Detalhes no fim da página.</p>
+</section>
+
+<section id="sec-bets" aria-labelledby="h-bets">
+  <h2 id="h-bets"><span>1</span>O Pix para o setor das bets praticamente parou</h2>
+  <div class="bp-card" id="card-chart-r" data-embeddable>
+    <h3>Pix de pessoas físicas para o setor “Artes, cultura, esporte e recreação”</h3>
+    <div class="bp-muted">R$ bilhões por mês · as bets são classificadas neste setor</div>
+    <div class="bp-chart" data-draw="chart_r" data-source="pix_recreacao" data-field="valor_bi"></div>
+  </div>
+  <p style="margin-top:var(--cds-gap-md)">Em outubro e novembro, o setor recebeu em média R$ <b data-draw="num" data-fmt="n1" data-source="resumo" data-field="reducao_mensal_bi" data-row="0">—</b> bi a menos por mês do que na média de janeiro a agosto: uma variação de <b data-draw="num" data-fmt="s1" data-source="resumo" data-field="queda_outnov_base_pct" data-row="0">—</b>%. O setor tem também clubes, academias e ingressos, então o número é uma medida aproximada do dinheiro das apostas, não o valor exato.</p>
+</section>
+
+<section id="sec-compras" aria-labelledby="h-compras">
+  <h2 id="h-compras"><span>2</span>Esse dinheiro não apareceu, de imediato, em outras compras</h2>
+  <div class="bp-grid2">
+    <div class="bp-card" id="card-setores" data-embeddable>
+      <h3>Pix para empresas, por setor</h3>
+      <div class="bp-muted">Outubro de 2026 fugiu do padrão de outubro dos anos anteriores?</div>
+      <div class="bp-scroll">
+      <table class="bp-table" id="tb-setores" data-source="pix_setores" data-row-key="setor">
+        <thead><tr>
+          <th data-field="setor">Setor</th>
+          <th data-field="valor_set_bi">Pix em set. (R$ bi)</th>
+          <th data-field="variacao_pct">Fora do padrão (%)</th>
+          <th data-field="ruido_pct">Oscilação normal (±%)</th>
+          <th data-field="fora_do_normal">Fora do normal?</th>
+        </tr></thead>
+        <tbody data-draw="tb_setores"></tbody>
+      </table>
+      </div>
+      <p class="bp-muted" style="margin-top:8px">Ao testar vários setores ao mesmo tempo, é esperado que algum fuja do padrão por acaso. É o caso de Educação.</p>
+    </div>
+    <div class="bp-card" id="card-pf" data-embeddable>
+      <h3>Crescimento do Pix das pessoas físicas</h3>
+      <div class="bp-muted">Nº de operações, % sobre o mesmo mês do ano anterior</div>
+      <div class="bp-chart" data-draw="chart_pf" data-source="pix_pf" data-field="yoy_qtd"></div>
+      <p style="margin-top:var(--cds-gap-sm)">O crescimento já vinha desacelerando antes da MP. Foi de <b data-draw="num" data-fmt="n1" data-source="resumo" data-field="pf_yoy_set" data-row="0">—</b>% em setembro, <b data-draw="num" data-fmt="n1" data-source="resumo" data-field="pf_yoy_out" data-row="0">—</b>% em outubro e <b data-draw="num" data-fmt="n1" data-source="resumo" data-field="pf_yoy_nov" data-row="0">—</b>% em novembro.</p>
+    </div>
+  </div>
+  <div class="bp-call" id="comparando-tamanhos">
+    <b>Comparando tamanhos.</b> Fora do setor das bets, o Pix para empresas ficou R$ <b data-draw="num" data-fmt="n1" data-source="resumo" data-field="resto_excedente_out_bi" data-row="0">—</b> bi acima do esperado em outubro. No setor das bets, o fluxo mensal caiu cerca de R$ <b data-draw="num" data-fmt="n1" data-source="resumo" data-field="reducao_mensal_bi" data-row="0">—</b> bi. Esse fluxo inclui dinheiro que entra e sai das plataformas várias vezes, então não é o mesmo que “dinheiro economizado”.
+  </div>
+</section>
+
+<section id="sec-varejo" aria-labelledby="h-varejo">
+  <h2 id="h-varejo"><span>3</span>Varejo e crédito: ainda sem sinal claro</h2>
+  <div class="bp-grid2">
+    <div class="bp-card" id="card-varejo" data-embeddable>
+      <h3>Vendas do varejo por atividade (IBGE)</h3>
+      <div class="bp-muted">Volume de vendas, % sobre o mesmo mês do ano anterior</div>
+      <div class="bp-scroll">
+      <table class="bp-table" id="tb-varejo" data-source="varejo" data-row-key="atividade">
+        <thead><tr>
+          <th data-field="atividade">Atividade</th>
+          <th data-field="set_aa">Set. (%)</th>
+          <th data-field="out_aa">Out. (%)</th>
+          <th data-field="mudanca_pp">Mudança (p.p.)</th>
+          <th data-field="fora_do_normal">Fora do normal?</th>
+        </tr></thead>
+        <tbody data-draw="tb_varejo"></tbody>
+      </table>
+      </div>
+      <p class="bp-muted" style="margin-top:8px">p.p. = pontos percentuais. A pesquisa do IBGE de novembro ainda não saiu.</p>
+    </div>
+    <div class="bp-card" id="card-credito" data-embeddable>
+      <h3>Dívida e atraso das famílias (Banco Central)</h3>
+      <div class="bp-muted">Janeiro de 2025 até o último mês divulgado</div>
+      <div class="bp-credit">
+        <div><div class="bp-muted">Inadimplência de pessoas físicas, out. (%)</div><div class="big"><b data-draw="num" data-fmt="n2" data-source="resumo" data-field="inad_out" data-row="0">—</b>%</div><div class="bp-muted">Um ano antes: <b data-draw="num" data-fmt="n2" data-source="resumo" data-field="inad_out_ano_ant" data-row="0">—</b>%</div></div>
+        <div class="bp-spark" data-draw="spark" data-source="credito" data-field="inadimplencia_pf_total" role="img" aria-label="Linha da inadimplência de pessoas físicas desde janeiro de 2025"></div>
+      </div>
+      <div class="bp-credit">
+        <div><div class="bp-muted">Endividamento das famílias, set. (% da renda)</div><div class="big"><b data-draw="num" data-fmt="n2" data-source="resumo" data-field="endiv_set" data-row="0">—</b>%</div><div class="bp-muted">Um ano antes: <b data-draw="num" data-fmt="n2" data-source="resumo" data-field="endiv_set_ano_ant" data-row="0">—</b>%</div></div>
+        <div class="bp-spark" data-draw="spark" data-source="credito" data-field="endividamento_total" role="img" aria-label="Linha do endividamento das famílias desde janeiro de 2025"></div>
+      </div>
+      <p class="bp-muted" style="margin-top:8px">Esses números ainda são, em grande parte, anteriores à MP. Efeito sobre dívida e atraso costuma levar meses para aparecer.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sec-conclusao" aria-labelledby="h-conclusao">
+  <h2 id="h-conclusao"><span>4</span>O que dá para concluir, e o que não dá</h2>
+  <div class="bp-grid2">
+    <div class="bp-card" id="card-concluir">
+      <h3>Dá para afirmar</h3>
+      <ul>
+        <li>O canal Pix das apostas fechou: a queda de <b data-draw="num" data-fmt="s0" data-source="resumo" data-field="queda_out_pct" data-row="0">—</b>% em um mês é muito maior que qualquer oscilação normal (<b data-draw="num" data-fmt="s1" data-source="resumo" data-field="z_r" data-row="0">—</b> vezes o tamanho típico).</li>
+        <li>Nos dados públicos de outubro e novembro, o Pix para outros setores, o Pix das pessoas físicas e o varejo do IBGE ficaram, em geral, dentro do normal.</li>
+      </ul>
+    </div>
+    <div class="bp-card" id="card-nao-dar">
+      <h3>Ainda não dá para afirmar</h3>
+      <ul>
+        <li>Quanto do dinheiro das apostas foi para consumo, poupança, pagamento de dívidas ou sites ilegais.</li>
+        <li>Efeito sobre endividamento, atraso e renda das famílias: os dados oficiais ainda são poucos depois da MP.</li>
+        <li>O efeito de longo prazo: a MP ainda precisa virar lei e é questionada no STF.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bp-card" id="card-destino" style="margin-top:var(--cds-gap-md)">
+    <h3>Para onde foi o dinheiro das apostas?</h3>
+    <p>Os dados públicos mostram onde o dinheiro <b>não apareceu</b>: nem em outros setores do Pix, nem no Pix das pessoas físicas, nem no varejo de outubro. Para onde ele foi, não dá para dizer. Há quatro caminhos possíveis, e hoje não conseguimos separá-los:</p>
+    <ul>
+      <li><b>Poupança ou pagamento de dívidas.</b> Só aparece em dados de depósitos e crédito, ainda não publicados para novembro e dezembro.</li>
+      <li><b>Sites ilegais ou do exterior.</b> Costumam receber por Pix para pessoa física, cripto ou cartão, o que o Pix para empresas não captura.</li>
+      <li><b>Dinheiro em espécie, cartão ou Pix entre pessoas.</b> Fica fora da série usada aqui.</li>
+      <li><b>Dinheiro que nunca foi gasto de fato.</b> O valor da queda é fluxo bruto: o mesmo dinheiro entra e sai das plataformas várias vezes. A perda líquida dos apostadores é bem menor, e o que sobrou para ser redirecionado também.</li>
+    </ul>
+    <p class="bp-muted">Responder de verdade exige dados individuais, como extratos anonimizados de bancos, a Pesquisa de Orçamentos Familiares do IBGE ou estudos do Banco Central.</p>
+  </div>
+
+  <details id="metodo">
+    <summary>Como a análise foi feita e quais são os limites</summary>
+    <p style="margin-top:var(--cds-gap-sm)"><b>Passo 1.</b> Medimos o Pix que pessoas físicas enviaram a empresas do setor onde as bets são classificadas.</p>
+    <p><b>Passo 2.</b> Para cada setor, comparamos a variação de setembro para outubro de 2026 com a variação média desse mesmo mês nos anos anteriores (2023 a 2025). Isso tira o efeito de datas como 13º salário e Black Friday. A diferença é a “variação fora do padrão”.</p>
+    <p><b>Passo 3.</b> Medimos o tamanho típico dessa diferença entre 2024 e agosto de 2026. É a “oscilação normal”. Se a variação é mais de 2 vezes maior, marcamos “Sim” em “Fora do normal?”.</p>
+    <ul>
+      <li>Não há grupo de comparação: o país todo foi afetado ao mesmo tempo. Usamos o padrão dos anos anteriores como referência.</li>
+      <li>O Pix para empresas não mostra dinheiro guardado, usado para pagar dívidas ou enviado a sites ilegais.</li>
+      <li>Entidades do varejo e notícias citaram alta forte nos supermercados e queda do Pix logo após a MP. Essas medidas semanais e privadas não aparecem com essa força nos dados públicos mensais usados aqui.</li>
+      <li>Com poucos anos de histórico, a oscilação normal é uma estimativa.</li>
+    </ul>
+    <p class="bp-muted">O código, os resultados e o plano da v2 estão no <a href="https://github.com/jescoelho/impacto-bets-brasil" target="_blank" rel="noopener">repositório no GitHub</a>.</p>
+  </details>
+</section>
+
+<footer class="bp-foot" id="fontes">
+  <b>Fontes.</b> Banco Central do Brasil: Pix (dados abertos, por setor do recebedor e por município), endividamento das famílias e inadimplência (séries temporais, <a href="https://dadosabertos.bcb.gov.br/dataset/29037-endividamento-das-familias-com-o-sistema-financeiro-nacional-em-relacao-a-renda-acumulada-dos" target="_blank" rel="noopener">endividamento</a>, <a href="https://dadosabertos.bcb.gov.br/dataset/21084-inadimplencia-da-carteira-de-credito---pessoas-fisicas---total" target="_blank" rel="noopener">inadimplência</a>). IBGE: Pesquisa Mensal de Comércio, tabelas 8880 e 8882 do SIDRA. Contexto legal: <a href="https://www12.senado.leg.br/noticias/materias/2026/09/28/mp-proibe-bets-e-determina-encerramento-das-operacoes-em-30-dias" target="_blank" rel="noopener">MP 1.394/2026 (Agência Senado)</a>. Pix até novembro de 2026, varejo e inadimplência até outubro, endividamento até setembro.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const MINUS = '\u2212';
+  const nfs = {};
+  const nf = (d) => nfs[d] || (nfs[d] = new Intl.NumberFormat('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d}));
+  function f(v, d, signed) {
+    const n = +v;
+    if (v === null || v === '' || v === undefined || !isFinite(n)) return '\u2014';
+    const s = nf(d).format(Math.abs(n));
+    const zero = Number(s.replace(/\./g, '').replace(',', '.')) === 0;
+    return (n < 0 && !zero ? MINUS : (signed && n > 0 ? '+' : '')) + s;
+  }
+  const lab = (k) => { const p = k.split('-'); return MES[+p[1] - 1] + '/' + p[0].slice(2); };
+  const BAN = '2026-10-01';
+  const rowsOf = (id) => { const g = dash.data(id); return g.status === 'ok' ? g.data : null; };
+
+  // números e selos
+  dash.draw('num', (el) => {
+    const rows = rowsOf(el.dataset.source);
+    const r = rows ? rows[+(el.dataset.row || 0)] : null;
+    const m = /^([ns])(\d)$/.exec(el.dataset.fmt || 'n1');
+    el.textContent = r ? f(r[el.dataset.field], +m[2], m[1] === 's') : '\u2014';
+  });
+  dash.draw('pill', (el) => {
+    const rows = rowsOf(el.dataset.source);
+    const r = rows ? rows[+(el.dataset.row || 0)] : null;
+    const z = r ? +r[el.dataset.field] : NaN;
+    if (!isFinite(z)) { el.textContent = '\u2014'; el.classList.remove('is-out'); return; }
+    const out = Math.abs(z) >= 2;
+    el.textContent = out ? 'Fora do normal' : 'Dentro do normal';
+    el.classList.toggle('is-out', out);
+  });
+
+  // tabelas
+  function cell(tr, text, cls) { const td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td); return td; }
+  function pillCell(tr, yes) {
+    const td = document.createElement('td'); const s = document.createElement('span');
+    s.className = 'bp-pill' + (yes ? ' is-out' : ''); s.textContent = yes ? 'Sim' : 'Não'; td.appendChild(s); tr.appendChild(td);
+  }
+  dash.draw('tb_setores', (tb) => {
+    tb.replaceChildren(); const rows = rowsOf('pix_setores'); if (!rows) return;
+    rows.forEach((r) => {
+      const tr = document.createElement('tr'); if (r.cod === 'R') tr.className = 'is-focus';
+      cell(tr, r.setor); cell(tr, f(r.valor_set_bi, 1)); cell(tr, f(r.variacao_pct, 1, true)); cell(tr, f(r.ruido_pct, 1));
+      pillCell(tr, r.fora_do_normal === 'Sim'); tb.appendChild(tr);
+    });
+  });
+  dash.draw('tb_varejo', (tb) => {
+    tb.replaceChildren(); const rows = rowsOf('varejo'); if (!rows) return;
+    rows.forEach((r) => {
+      const tr = document.createElement('tr');
+      cell(tr, r.atividade); cell(tr, f(r.set_aa, 1, true)); cell(tr, f(r.out_aa, 1, true)); cell(tr, f(r.mudanca_pp, 1, true));
+      pillCell(tr, r.fora_do_normal === 'Sim'); tb.appendChild(tr);
+    });
+  });
+
+  // base de gráfico
+  function frame(el, h, m) {
+    const W = Math.max(260, Math.floor(el.clientWidth || 600));
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', h).attr('viewBox', '0 0 ' + W + ' ' + h);
+    return {W, svg};
+  }
+  function tipFor(el) {
+    const t = document.createElement('div'); t.className = 'bp-tip'; el.appendChild(t); return t;
+  }
+  function placeTip(tip, el, text, px, py) {
+    tip.textContent = text; tip.style.display = 'block';
+    const w = tip.offsetWidth, W = el.clientWidth;
+    tip.style.left = Math.max(0, Math.min(W - w, px - w / 2)) + 'px';
+    tip.style.top = Math.max(0, py - 34) + 'px';
+  }
+  function failed(el, g) {
+    el.replaceChildren();
+    if (g.status === 'error') el.textContent = 'Não foi possível carregar este gráfico.';
+    else if (g.status !== 'loading') el.textContent = '\u2014';
+  }
+
+  // gráfico 1: barras do Pix para o setor das bets
+  dash.draw('chart_r', (el) => {
+    const g = dash.data('pix_recreacao');
+    if (g.status !== 'ok' || !g.data.length) { failed(el, g); return; }
+    el.replaceChildren();
+    const rows = g.data.map((r) => ({k: r.mes, v: +r.valor_bi}));
+    const H = 250, m = {t: 26, r: 10, b: 26, l: 36};
+    const {W, svg} = frame(el, H, m);
+    svg.attr('role', 'img').attr('aria-label', 'Barras mensais do Pix para o setor das bets, de janeiro de 2025 a novembro de 2026, com queda forte a partir de outubro de 2026');
+    const x = d3.scaleBand().domain(rows.map((r) => r.k)).range([m.l, W - m.r]).padding(0.22);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.v) * 1.08]).nice().range([H - m.b, m.t]);
+    y.ticks(4).forEach((t) => {
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
+      svg.append('text').attr('x', m.l - 6).attr('y', y(t) + 4).attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(f(t, 0));
+    });
+    const c0 = dash.colors[0], c1 = dash.colors[1] || dash.colors[0];
+    svg.selectAll('rect.b').data(rows).enter().append('rect').attr('class', 'b')
+      .attr('x', (r) => x(r.k)).attr('width', x.bandwidth()).attr('y', (r) => y(r.v)).attr('height', (r) => y(0) - y(r.v))
+      .style('fill', (r) => (r.k >= BAN ? c1 : c0)).style('opacity', (r) => (r.k >= BAN ? 1 : 0.85));
+    const n = Math.max(1, Math.ceil(rows.length / Math.max(1, Math.floor((W - m.l) / 44))));
+    rows.forEach((r, i) => {
+      if ((rows.length - 1 - i) % n === 0)
+        svg.append('text').attr('x', x(r.k) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(lab(r.k));
+    });
+    rows.slice(-3).forEach((r) => {
+      svg.append('text').attr('x', x(r.k) + x.bandwidth() / 2).attr('y', y(r.v) - 4).attr('text-anchor', 'middle').style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', '500').text(f(r.v, 1));
+    });
+    if (x(BAN) !== undefined) {
+      const bx = x(BAN) - (x.step() - x.bandwidth()) / 2;
+      svg.append('line').attr('x1', bx).attr('x2', bx).attr('y1', m.t - 6).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+      svg.append('text').attr('x', bx - 5).attr('y', 12).attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text('MP das bets (25/set)');
+    }
+    const tip = tipFor(el);
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const px = ev.offsetX; const i = Math.max(0, Math.min(rows.length - 1, Math.floor((px - m.l) / x.step())));
+        placeTip(tip, el, lab(rows[i].k) + ': R$ ' + f(rows[i].v, 1) + ' bi', x(rows[i].k) + x.bandwidth() / 2, y(rows[i].v));
+      }).on('pointerleave', () => { tip.style.display = 'none'; });
+  });
+
+  // gráfico 2: linha do crescimento do Pix das pessoas físicas
+  dash.draw('chart_pf', (el) => {
+    const g = dash.data('pix_pf');
+    if (g.status !== 'ok' || !g.data.length) { failed(el, g); return; }
+    el.replaceChildren();
+    const rows = g.data.map((r) => ({k: r.mes, v: +r.yoy_qtd}));
+    const H = 240, m = {t: 26, r: 34, b: 26, l: 36};
+    const {W, svg} = frame(el, H, m);
+    svg.attr('role', 'img').attr('aria-label', 'Linha do crescimento anual do número de operações do Pix das pessoas físicas, de janeiro de 2025 a novembro de 2026');
+    const x = d3.scalePoint().domain(rows.map((r) => r.k)).range([m.l + 4, W - m.r]);
+    const lo = Math.floor(d3.min(rows, (r) => r.v) / 5) * 5 - 0, hi = Math.ceil(d3.max(rows, (r) => r.v) / 5) * 5;
+    const y = d3.scaleLinear().domain([lo, hi]).range([H - m.b, m.t]);
+    y.ticks(4).forEach((t) => {
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
+      svg.append('text').attr('x', m.l - 6).attr('y', y(t) + 4).attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(f(t, 0) + '%');
+    });
+    const n = Math.max(1, Math.ceil(rows.length / Math.max(1, Math.floor((W - m.l) / 46))));
+    rows.forEach((r, i) => {
+      if ((rows.length - 1 - i) % n === 0)
+        svg.append('text').attr('x', x(r.k)).attr('y', H - 8).attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(lab(r.k));
+    });
+    if (x(BAN) !== undefined) {
+      const bx = (x(BAN) + x(rows[rows.findIndex((r) => r.k === BAN) - 1].k)) / 2;
+      svg.append('line').attr('x1', bx).attr('x2', bx).attr('y1', m.t - 6).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+      svg.append('text').attr('x', bx - 5).attr('y', 12).attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text('MP das bets (25/set)');
+    }
+    const c0 = dash.colors[0];
+    svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r.k)).y((r) => y(r.v)).curve(d3.curveLinear)).style('fill', 'none').style('stroke', c0).attr('stroke-width', 2);
+    const last = rows[rows.length - 1];
+    svg.append('circle').attr('cx', x(last.k)).attr('cy', y(last.v)).attr('r', 3.5).style('fill', c0);
+    svg.append('text').attr('x', x(last.k) + 6).attr('y', y(last.v) + 4).style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', '500').text(f(last.v, 1));
+    const tip = tipFor(el);
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r + 20).attr('height', H - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const step = rows.length > 1 ? (x(rows[1].k) - x(rows[0].k)) : 1;
+        const i = Math.max(0, Math.min(rows.length - 1, Math.round((ev.offsetX - x(rows[0].k)) / step)));
+        placeTip(tip, el, lab(rows[i].k) + ': ' + f(rows[i].v, 1, true) + '%', x(rows[i].k), y(rows[i].v));
+      }).on('pointerleave', () => { tip.style.display = 'none'; });
+  });
+
+  // mini linhas do crédito
+  dash.draw('spark', (el) => {
+    const g = dash.data('credito');
+    if (g.status !== 'ok' || !g.data.length) { el.replaceChildren(); return; }
+    el.replaceChildren();
+    const fld = el.dataset.field;
+    const pts = g.data.filter((r) => r[fld] !== '' && r[fld] != null && isFinite(+r[fld])).map((r) => ({k: r.mes, v: +r[fld]}));
+    if (pts.length < 2) return;
+    const W = Math.max(90, Math.floor(el.clientWidth || 140)), H = 44, p = 5;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H);
+    const x = d3.scaleLinear().domain([0, pts.length - 1]).range([p, W - p]);
+    const e = d3.extent(pts, (r) => r.v); const y = d3.scaleLinear().domain([e[0] - (e[1] - e[0]) * 0.15, e[1] + (e[1] - e[0]) * 0.15]).range([H - p, p]);
+    const c0 = dash.colors[0];
+    svg.append('path').datum(pts).attr('d', d3.line().x((r, i) => x(i)).y((r) => y(r.v)).curve(d3.curveLinear)).style('fill', 'none').style('stroke', c0).attr('stroke-width', 2);
+    const l = pts[pts.length - 1];
+    svg.append('circle').attr('cx', x(pts.length - 1)).attr('cy', y(l.v)).attr('r', 3).style('fill', c0);
+  });
+})();
+</script>

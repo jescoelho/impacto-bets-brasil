@@ -4,6 +4,8 @@ Análise do efeito da **MP 1.394/2026** (25/09/2026), que proibiu a exploração
 
 > **Pergunta:** dá para medir o impacto da proibição? Resposta curta: dá para estimar partes dele, não para calcular um número único.
 
+**Página-resumo (uma página, sem código):** https://jescoelho.github.io/impacto-bets-brasil/
+
 ## Resultado em uma frase
 
 O Pix para o setor onde as bets são classificadas caiu cerca de **89%** de setembro para outubro, muito além de qualquer oscilação normal. **Fora desse setor, os dados públicos de outubro e novembro não mostram um salto equivalente** em compras (Pix para outras empresas, Pix das pessoas físicas, varejo do IBGE).
@@ -45,12 +47,15 @@ Detalhes e limites em [`docs/metodologia.md`](docs/metodologia.md).
 │   ├── fetch.py              # Pix por município, séries SGS (BC) e PMC (IBGE)
 │   ├── fetch_cnae.py         # Pix por setor (CNAE) do recebedor
 │   ├── analysis.py           # surpresa sazonal e testes
-│   └── prep_pub.py           # tabelas finais, já arredondadas
+│   ├── prep_pub.py           # tabelas finais, já arredondadas
+│   ├── build_site.py         # gera a página estática (docs/index.html)
+│   └── site/template.html    # modelo da página
 ├── data/raw/                 # séries baixadas por make fetch (não versionado, ~16 MB)
 ├── resultados/
 │   ├── out/                  # resultados da análise
 │   └── pub/                  # tabelas finais para a página-resumo
 └── docs/
+    ├── index.html            # página-resumo (GitHub Pages)
     ├── metodologia.md
     └── roadmap_v2.md
 ```
@@ -60,6 +65,7 @@ Detalhes e limites em [`docs/metodologia.md`](docs/metodologia.md).
 ```bash
 pip install -r requirements.txt
 make all            # ou: make fetch / make analyze / make publish
+make site           # regenera a página docs/index.html
 ```
 
 A saída de `make analyze` e `make publish` foi conferida contra os arquivos de `resultados/` (idêntica na versão publicada).
