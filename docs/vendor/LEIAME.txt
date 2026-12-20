@@ -1,0 +1,2 @@
+d3 v7.9.2 (ISC License, Copyright 2010-2026 Mike Bostock), https://d3js.org
+Cópia local para a página não depender de CDN. Fonte: pacote npm "d3@7.9.2".

@@ -1,7 +1,7 @@
 """Gera docs/index.html: versão estática (HTML único) da página-resumo.
 Uso: python3 -I src/build_site.py <resultados/pub> <src/site/template.html> <saida.html>
-Lê as tabelas finais, embute os dados no HTML e usa d3 via CDN para os gráficos."""
-import sys, csv, json
+Lê as tabelas finais, embute os dados no HTML e usa d3 local (docs/vendor) para os gráficos, com CSP por hash."""
+import sys, csv, json, hashlib, base64
 from pathlib import Path
 PUB, TPL, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
 data = {n: list(csv.DictReader(open(PUB / f"{n}.csv", encoding="utf-8")))
@@ -36,19 +36,26 @@ head, script = tpl.split("<script>", 1)
 script = script.rsplit("</script>", 1)[0]
 # os gráficos precisam ser redesenhados se a largura mudar
 script += "\nlet __t; addEventListener('resize', () => { clearTimeout(__t); __t = setTimeout(() => ['chart_r','chart_pf','spark'].forEach(n => dash._run(n)), 150); });\n"
+inline = SHIM_AND_SCRIPT = f"""
+{SHIM % json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}
+{script}
+"""
+digest = base64.b64encode(hashlib.sha256(inline.encode("utf-8")).digest()).decode()
+# política de segurança: sem scripts externos, só o d3 local e este bloco (por hash)
+CSP = ("default-src 'none'; script-src 'self' 'sha256-" + digest + "'; style-src 'unsafe-inline'; "
+       "img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'")
 page = f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proibição das bets: o que os dados mostram até novembro de 2026</title>
 <meta name="description" content="Análise com dados públicos do Banco Central e do IBGE sobre o efeito da proibição das bets (MP 1.394/2026).">
 <style>{CSS}</style>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="vendor/d3.v7.9.2.min.js"></script>
 </head><body>
 {head}
-<script>
-{SHIM % json.dumps(data, ensure_ascii=False)}
-{script}
-</script>
+<script>{inline}</script>
 </body></html>"""
 OUT.write_text(page, encoding="utf-8")
 print(f"{OUT} ({len(page)//1024} KB)")
